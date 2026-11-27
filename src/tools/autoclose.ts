@@ -6,9 +6,9 @@ export async function handleListAutoCloseRules(client: BridgeClient): Promise<st
     return "No Auto-Close Never Close rules configured.\nUse add_auto_close_rule to protect a domain or URL pattern.";
   }
 
-  const lines = rules.map((rule, index) => (
-    `${index + 1}. [${rule.matchMode.toUpperCase()}] ${rule.value}\n   id: ${rule.id}`
-  ));
+  const lines = rules.map(
+    (rule, index) => `${index + 1}. [${rule.matchMode.toUpperCase()}] ${rule.value}\n   id: ${rule.id}`
+  );
 
   return [
     `Never Close Rules (${rules.length}):`,
@@ -19,10 +19,7 @@ export async function handleListAutoCloseRules(client: BridgeClient): Promise<st
   ].join("\n");
 }
 
-export async function handleAddAutoCloseRule(
-  client: BridgeClient,
-  input: AutoCloseRuleInput
-): Promise<string> {
+export async function handleAddAutoCloseRule(client: BridgeClient, input: AutoCloseRuleInput): Promise<string> {
   const result = await client.addAutoCloseRule(input);
   if (!result.ok) throw new Error(result.error ?? "Failed to add Never Close rule");
   return `Never Close rule created: [${result.matchMode as string}] ${result.value as string} (id: ${result.id as string})`;

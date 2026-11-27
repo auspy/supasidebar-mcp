@@ -18,10 +18,10 @@ export async function handleGetLiveTabs(client: BridgeClient, browser?: string):
 
   const sections: string[] = [];
   for (const [browserName, browserTabs] of byBrowser) {
-    const lines = browserTabs.map(
-      (t) => `  ${t.isActive ? "▶" : " "} ${t.title}\n    ${t.url}`
+    const lines = browserTabs.map((t) => `  ${t.isActive ? "▶" : " "} ${t.title}\n    ${t.url}`);
+    sections.push(
+      `${browserName} (${browserTabs.length} tab${browserTabs.length === 1 ? "" : "s"}):\n${lines.join("\n")}`
     );
-    sections.push(`${browserName} (${browserTabs.length} tab${browserTabs.length === 1 ? "" : "s"}):\n${lines.join("\n")}`);
   }
 
   return `${tabs.length} open tab${tabs.length === 1 ? "" : "s"}:\n\n${sections.join("\n\n")}`;

@@ -59,10 +59,7 @@ export async function handleUpdateShortcut(
   return `Updated shortcut "${name}" to ${result.displayString}.`;
 }
 
-export async function handleClearShortcut(
-  client: BridgeClient,
-  name: string
-): Promise<string> {
+export async function handleClearShortcut(client: BridgeClient, name: string): Promise<string> {
   const result = await client.clearShortcut(name);
   if (!result.ok) {
     throw new Error(result.error ?? `Failed to clear shortcut "${name}"`);

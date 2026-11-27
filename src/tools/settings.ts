@@ -30,22 +30,53 @@ const settingsMeta: Record<string, SettingMeta> = {
     aliases: ["compact mode", "compact", "narrow sidebar", "small sidebar", "mini mode"],
   },
   browserAutoVisibilityEnabled: {
-    description: "Auto Show on Browser Focus: sidebar opens automatically when you switch to a browser and hides when you switch to other apps",
+    description:
+      "Auto Show on Browser Focus: sidebar opens automatically when you switch to a browser and hides when you switch to other apps",
     aliases: ["auto show", "auto hide", "auto visibility", "show with browser", "auto show on browser focus"],
   },
   browserShowBehavior: {
-    description: "When Sidebar Opens: what happens to browser windows. 'off' = leave them alone, 'tileOnOpen' = auto-tile up to 4 browser windows alongside the sidebar, 'fillOnChange' = maximize the frontmost browser window into the leftover space. Runs once when the sidebar opens, not on browser switch",
-    aliases: ["when sidebar opens", "show behavior", "auto tile", "auto-tile", "tile windows", "tiling", "window tiling", "arrange windows", "maximize browser", "fill screen on open", "browser fill"],
+    description:
+      "When Sidebar Opens: what happens to browser windows. 'off' = leave them alone, 'tileOnOpen' = auto-tile up to 4 browser windows alongside the sidebar, 'fillOnChange' = maximize the frontmost browser window into the leftover space. Runs once when the sidebar opens, not on browser switch",
+    aliases: [
+      "when sidebar opens",
+      "show behavior",
+      "auto tile",
+      "auto-tile",
+      "tile windows",
+      "tiling",
+      "window tiling",
+      "arrange windows",
+      "maximize browser",
+      "fill screen on open",
+      "browser fill",
+    ],
     options: ["off", "tileOnOpen", "fillOnChange"],
   },
   browserHideBehavior: {
-    description: "When Sidebar Hides: what happens to browser windows. 'restore' = return them to where they were before the sidebar opened (default), 'expand' = front browser expands to fill the screen, 'leave' = leave them as they are",
-    aliases: ["when sidebar hides", "hide behavior", "sidebar hide", "browser restore", "restore browser position", "expand browser", "leave browser"],
+    description:
+      "When Sidebar Hides: what happens to browser windows. 'restore' = return them to where they were before the sidebar opened (default), 'expand' = front browser expands to fill the screen, 'leave' = leave them as they are",
+    aliases: [
+      "when sidebar hides",
+      "hide behavior",
+      "sidebar hide",
+      "browser restore",
+      "restore browser position",
+      "expand browser",
+      "leave browser",
+    ],
     options: ["restore", "expand", "leave"],
   },
   leaveBrowserBehavior: {
-    description: "When Leaving Browser: what the sidebar does when you switch to a non-browser app. 'keepVisible' = stay on screen, 'hide' = hide until you return to a browser",
-    aliases: ["when leaving browser", "leaving browser", "always visible", "show with all apps", "persistent sidebar", "keep visible"],
+    description:
+      "When Leaving Browser: what the sidebar does when you switch to a non-browser app. 'keepVisible' = stay on screen, 'hide' = hide until you return to a browser",
+    aliases: [
+      "when leaving browser",
+      "leaving browser",
+      "always visible",
+      "show with all apps",
+      "persistent sidebar",
+      "keep visible",
+    ],
     options: ["keepVisible", "hide"],
     note: "Replaces the removed keepSidebarVisibleWithAllApps key. With 'hide', showSidebarOnFinder can still keep it open in Finder.",
   },
@@ -54,8 +85,16 @@ const settingsMeta: Record<string, SettingMeta> = {
     aliases: ["show on finder", "finder sidebar", "sidebar with finder"],
   },
   browserWindowAdjustmentMode: {
-    description: "Sidebar Browser Integration: 'none' = Smart Attach (sidebar attaches to the browser, moves overlapping windows aside, restores them on hide), 'independent' = sidebar opens on the screen edge with no browser interaction",
-    aliases: ["smart attach", "browser attach", "browser integration", "independent", "browser adjustment", "window adjustment"],
+    description:
+      "Sidebar Browser Integration: 'none' = Smart Attach (sidebar attaches to the browser, moves overlapping windows aside, restores them on hide), 'independent' = sidebar opens on the screen edge with no browser interaction",
+    aliases: [
+      "smart attach",
+      "browser attach",
+      "browser integration",
+      "independent",
+      "browser adjustment",
+      "window adjustment",
+    ],
     options: ["none", "independent"],
     note: "Older installs may still hold 'minimal', 'fill' or 'dock'. The app shows those as Independent. Set 'none' or 'independent'.",
   },
@@ -98,31 +137,47 @@ const settingsMeta: Record<string, SettingMeta> = {
     requires: ["spaceNavigationEnabled"],
   },
   saveTabsOnSpaceSwitch: {
-    description: "Old hidden tab save/restore flow on space switch. It has no toggle in Preferences and the app turned it off for everyone once. Leave it false",
+    description:
+      "Old hidden tab save/restore flow on space switch. It has no toggle in Preferences and the app turned it off for everyone once. Leave it false",
     aliases: [],
     note: "For tab isolation between spaces use lockedLinkedTabsEnabled (and autoLinkOpenTabsOnLeave). While this key is true it takes over from that feature on spaces with no linked profile.",
   },
   spaceSwitchSuggestionBehavior: {
-    description: "When a browser profile that's linked to a space becomes active: 'ask' = suggest switching, 'always' = auto-switch, 'never' = ignore",
+    description:
+      "When a browser profile that's linked to a space becomes active: 'ask' = suggest switching, 'always' = auto-switch, 'never' = ignore",
     aliases: ["space suggestion", "auto switch space", "profile space suggestion"],
     options: ["ask", "always", "never"],
   },
   lockedLinkedTabsEnabled: {
-    description: "Close and reopen tabs on space change: close unlocked tabs when you leave a space and reopen its remembered tabs when you come back. Off by default (Preferences > Spaces > Advanced)",
-    aliases: ["close and reopen tabs", "tab isolation", "close tabs on switch", "clear tabs", "restore tabs", "tab restore", "reopen tabs", "link open tabs to space", "linked tabs"],
+    description:
+      "Close and reopen tabs on space change: close unlocked tabs when you leave a space and reopen its remembered tabs when you come back. Off by default (Preferences > Spaces > Advanced)",
+    aliases: [
+      "close and reopen tabs",
+      "tab isolation",
+      "close tabs on switch",
+      "clear tabs",
+      "restore tabs",
+      "tab restore",
+      "reopen tabs",
+      "link open tabs to space",
+      "linked tabs",
+    ],
     note: "Closing covers the outgoing space's whole browser, so it can close tabs from other profiles in that browser. Locked tabs stay open across spaces.",
   },
   autoLinkOpenTabsOnLeave: {
-    description: "Remember all open tabs when leaving a space, so they reopen on return. Off = pick tabs one by one with Link to Space",
+    description:
+      "Remember all open tabs when leaving a space, so they reopen on return. Off = pick tabs one by one with Link to Space",
     aliases: ["remember all open tabs", "remember tabs", "save tabs", "tab memory", "save on switch", "auto link tabs"],
     requires: ["lockedLinkedTabsEnabled"],
   },
   autoLaunchBrowserOnProfileSpace: {
-    description: "When switching to a space linked to a browser profile, automatically launch that browser if not running",
+    description:
+      "When switching to a space linked to a browser profile, automatically launch that browser if not running",
     aliases: ["auto launch browser", "launch on switch", "start browser"],
   },
   naturalSwipeDirection: {
-    description: "Swipe direction for space navigation: true = natural/reversed (like trackpad scrolling), false = traditional",
+    description:
+      "Swipe direction for space navigation: true = natural/reversed (like trackpad scrolling), false = traditional",
     aliases: ["swipe direction", "natural swipe", "trackpad direction"],
   },
 
@@ -132,7 +187,8 @@ const settingsMeta: Record<string, SettingMeta> = {
     aliases: ["live tabs", "show tabs", "open tabs", "browser tabs", "tab list"],
   },
   backgroundTabSync: {
-    description: "Keep syncing browser tabs in the background even when sidebar is hidden (uses more resources but tabs are instantly ready)",
+    description:
+      "Keep syncing browser tabs in the background even when sidebar is hidden (uses more resources but tabs are instantly ready)",
     aliases: ["background sync", "tab sync", "always sync tabs"],
     requires: ["showLiveTabs"],
   },
@@ -186,7 +242,8 @@ const settingsMeta: Record<string, SettingMeta> = {
 
   // ── Air Traffic Control ──
   atcEnabled: {
-    description: "Air Traffic Control — automatically route newly saved links to the right space based on URL pattern rules you define",
+    description:
+      "Air Traffic Control — automatically route newly saved links to the right space based on URL pattern rules you define",
     aliases: ["air traffic control", "atc", "auto route", "url routing", "auto organize", "smart routing"],
   },
 
@@ -195,7 +252,6 @@ const settingsMeta: Record<string, SettingMeta> = {
     description: "Send anonymous usage analytics to help improve SupaSidebar",
     aliases: ["analytics", "usage data", "telemetry", "tracking"],
   },
-
 };
 
 // ── Features: multi-setting presets that map a single user intent to multiple settings ──
@@ -210,7 +266,8 @@ interface FeaturePreset {
 const featurePresets: FeaturePreset[] = [
   {
     name: "Smart Attach",
-    description: "Sidebar attaches to the browser and auto-shows with it, the browser fills the space beside it, and returns to its old position when the sidebar hides",
+    description:
+      "Sidebar attaches to the browser and auto-shows with it, the browser fills the space beside it, and returns to its old position when the sidebar hides",
     aliases: ["smart attach", "auto show", "browser attach", "auto visibility"],
     settings: {
       browserWindowAdjustmentMode: "none",
@@ -221,7 +278,8 @@ const featurePresets: FeaturePreset[] = [
   },
   {
     name: "Independent Mode",
-    description: "Sidebar sits on the screen edge with no browser attachment and stays visible whichever app is active, no auto-show/hide",
+    description:
+      "Sidebar sits on the screen edge with no browser attachment and stays visible whichever app is active, no auto-show/hide",
     aliases: ["independent mode", "always visible", "standalone", "persistent"],
     settings: {
       browserWindowAdjustmentMode: "independent",
@@ -231,7 +289,8 @@ const featurePresets: FeaturePreset[] = [
   },
   {
     name: "Space Isolation",
-    description: "Full tab isolation between spaces: remembers open tabs when you leave a space, closes the unlocked ones, and reopens them when you return",
+    description:
+      "Full tab isolation between spaces: remembers open tabs when you leave a space, closes the unlocked ones, and reopens them when you return",
     aliases: ["space isolation", "tab isolation", "isolated spaces", "separate tabs per space"],
     settings: {
       lockedLinkedTabsEnabled: true,
@@ -312,7 +371,9 @@ export async function handleGetSettings(client: BridgeClient, category?: string)
 
   // Add feature presets section
   const presetLines = featurePresets.map((p) => {
-    const keys = Object.entries(p.settings).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ");
+    const keys = Object.entries(p.settings)
+      .map(([k, v]) => `${k}=${JSON.stringify(v)}`)
+      .join(", ");
     return `  ${p.name}: ${p.description}\n    Sets: ${keys}`;
   });
 
@@ -393,10 +454,7 @@ export async function handleUpdateSetting(
   return `Updated "${key}" to ${JSON.stringify(value)}.${desc}${opts}${deps}`;
 }
 
-export async function handleEnableFeature(
-  client: BridgeClient,
-  featureName: string
-): Promise<string> {
+export async function handleEnableFeature(client: BridgeClient, featureName: string): Promise<string> {
   const nameLower = featureName.toLowerCase();
 
   // Match by name or alias

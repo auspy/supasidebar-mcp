@@ -8,11 +8,7 @@ function formatLink(link: Link): string {
   return parts.join("\n");
 }
 
-export async function handleListLinks(
-  client: BridgeClient,
-  spaceId: string,
-  folderId?: string
-): Promise<string> {
+export async function handleListLinks(client: BridgeClient, spaceId: string, folderId?: string): Promise<string> {
   const links = await client.getLinks(spaceId, folderId);
 
   if (links.length === 0) {
@@ -24,20 +20,14 @@ export async function handleListLinks(
   return `Found ${links.length} link${links.length === 1 ? "" : "s"}:\n\n${formatted.join("\n\n")}`;
 }
 
-export async function handleSearch(
-  client: BridgeClient,
-  query: string,
-  limit?: number
-): Promise<string> {
+export async function handleSearch(client: BridgeClient, query: string, limit?: number): Promise<string> {
   const results = await client.search(query, limit);
 
   if (results.length === 0) {
     return `No links found matching "${query}".`;
   }
 
-  const formatted = results.map(
-    (link, i) => `${i + 1}. ${formatLink(link)}\n   space: ${link.spaceId}`
-  );
+  const formatted = results.map((link, i) => `${i + 1}. ${formatLink(link)}\n   space: ${link.spaceId}`);
 
   return `Found ${results.length} result${results.length === 1 ? "" : "s"} for "${query}":\n\n${formatted.join("\n\n")}`;
 }

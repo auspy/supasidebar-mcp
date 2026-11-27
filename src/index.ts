@@ -14,8 +14,7 @@ import { createServer } from "./server.js";
 import { createBridgeClient } from "./bridge/client.js";
 import { createMockClient } from "./bridge/mock.js";
 
-const useMock =
-  process.argv.includes("--mock") || process.env.SUPASIDEBAR_MCP_MOCK === "1";
+const useMock = process.argv.includes("--mock") || process.env.SUPASIDEBAR_MCP_MOCK === "1";
 
 const client = useMock ? createMockClient() : createBridgeClient();
 const server = createServer(client);

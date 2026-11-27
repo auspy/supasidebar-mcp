@@ -47,9 +47,19 @@ export async function handleSwitchSpace(client: BridgeClient, spaceId: string): 
 }
 
 const VALID_TABS = [
-  "general", "sidebar", "mouseTriggers", "shortcuts", "spaces", "liveTabs",
-  "voice", "aiTags", "importExport", "commandPanel", "airTrafficControl",
-  "refer", "about"
+  "general",
+  "sidebar",
+  "mouseTriggers",
+  "shortcuts",
+  "spaces",
+  "liveTabs",
+  "voice",
+  "aiTags",
+  "importExport",
+  "commandPanel",
+  "airTrafficControl",
+  "refer",
+  "about",
 ];
 
 export async function handleOpenPreferences(client: BridgeClient, tab?: string): Promise<string> {

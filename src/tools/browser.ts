@@ -1,8 +1,20 @@
 import type { BridgeClient } from "../bridge/types.js";
 
 const BROWSERS = [
-  "Safari", "Chrome", "Firefox", "Edge", "Arc", "Brave",
-  "Vivaldi", "Dia", "Comet", "Orion", "Zen", "Atlas", "Wavebox", "Helium",
+  "Safari",
+  "Chrome",
+  "Firefox",
+  "Edge",
+  "Arc",
+  "Brave",
+  "Vivaldi",
+  "Dia",
+  "Comet",
+  "Orion",
+  "Zen",
+  "Atlas",
+  "Wavebox",
+  "Helium",
 ];
 
 export async function handleOpenLink(
@@ -70,10 +82,7 @@ export async function handleAddSearchShortcut(
   return `Added search shortcut "${keyword}" → ${name}\nSearch URL: ${searchURL}\n\nNow use: web_search query="..." engine="${keyword}"`;
 }
 
-export async function handleRemoveSearchShortcut(
-  client: BridgeClient,
-  keywordOrId: string
-): Promise<string> {
+export async function handleRemoveSearchShortcut(client: BridgeClient, keywordOrId: string): Promise<string> {
   const result = await client.removeSearchShortcut(keywordOrId);
   if (!result.ok) {
     throw new Error(result.error ?? `Failed to remove shortcut "${keywordOrId}"`);

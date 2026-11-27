@@ -28,9 +28,10 @@ export async function handleListRecent(client: BridgeClient, args: ListRecentArg
 
   const header = `${items.length} recently opened link${items.length === 1 ? "" : "s"}${filterDescription ? ` (${filterDescription})` : ""}:`;
 
-  const tip = items.length === (limit ?? 50)
-    ? `\n\nResults capped at ${limit ?? 50}. To see more: increase \`limit\`, page with \`offset\`, or narrow with \`since\`/\`until\` (or \`day\`).`
-    : "";
+  const tip =
+    items.length === (limit ?? 50)
+      ? `\n\nResults capped at ${limit ?? 50}. To see more: increase \`limit\`, page with \`offset\`, or narrow with \`since\`/\`until\` (or \`day\`).`
+      : "";
 
   return `${header}\n\n${lines.join("\n\n")}${tip}`;
 }
